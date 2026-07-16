@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+{% for task in tasks %}
+<p><b>
+        {{ task.title }} - </b>
+    {% if task.done %}
+    Done
+    {% else %}
+    Pending
+    {% endif %}
+</p>
+{% endfor %}
+{% endblock content %}
