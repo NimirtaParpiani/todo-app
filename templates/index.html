@@ -2,12 +2,13 @@
 {% block content %}
 {% for task in tasks %}
 <p><b>
-        {{ task.title }} - </b>
+        ({{ task.id }}) {{ task.title }} - </b>
     {% if task.done %}
     Done
     {% else %}
-    Pending
+    Pending <a href="/done/{{ task.id }}">Mark Done</a>
     {% endif %}
+    <a href="/delete_task/{{ task.id }}">Delete</a>
 </p>
 {% endfor %}
 {% endblock content %}
