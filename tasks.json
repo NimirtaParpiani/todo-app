@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Buy Milk",
+    "done": true
+  },
+  {
+    "id": 2,
+    "title": "Buy Grocery",
+    "done": false
+  },
+  {
+    "id": 3,
+    "title": "Do Homework",
+    "done": false
+  },
+  {
+    "id": 4,
+    "title": "Build Project",
+    "done": false
+  },
+  {
+    "id": 5,
+    "title": "Walk 20 minutes",
+    "done": false
+  },
+  {
+    "id": 6,
+    "title": "Sleep ",
+    "done": true
+  }
+]

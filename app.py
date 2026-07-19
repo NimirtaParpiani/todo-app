@@ -1,34 +1,21 @@
 from flask import Flask, render_template, request, redirect, url_for
+import json
 
 app = Flask(__name__)
 
-tasks = [
-    {
-        'id': 1,
-        'title': 'Buy Milk',
-        'done': True
-    },
-    {
-        'id': 2,
-        'title': 'Buy Grocery',
-        'done': False
-    },
-    {
-        'id': 3,
-        'title': 'Do Homework',
-        'done': False
-    },
-    {
-        'id': 4,
-        'title': 'Build Project',
-        'done': False
-    },
-    {
-        'id': 5,
-        'title': 'Walk 20 minutes',
-        'done': False
-    }
-]
+
+def load_tasks():
+    with open("tasks.json", 'r') as file:
+        tasks = json.load(file)
+    return tasks
+
+
+tasks = load_tasks()
+
+
+def save_tasks():
+    with open("tasks.json", 'w') as file:
+        json.dump(tasks, file, indent=2)
 
 
 @app.route("/")
@@ -48,6 +35,7 @@ def add():
 
         tasks.append(
             {'id': next_id, 'title': new_task_title, 'done': False})
+        save_tasks()
         print(tasks)
         return redirect(url_for('home'))
     else:
@@ -59,6 +47,7 @@ def mark_done(task_id):
     for task in tasks:
         if task['id'] == task_id:
             task['done'] = True
+    save_tasks()
     return redirect(url_for('home'))
 
 
@@ -67,6 +56,7 @@ def delete(task_id):
     for task in tasks:
         if task['id'] == task_id:
             tasks.remove(task)
+    save_tasks()
     return redirect(url_for('home'))
 
 
