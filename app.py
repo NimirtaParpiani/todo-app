@@ -20,7 +20,14 @@ def save_tasks():
 
 @app.route("/")
 def home():
-    return render_template('index.html', tasks=tasks)
+    completed = 0
+    pending = 0
+    for task in tasks:
+        if task['done']:
+            completed += 1
+        else:
+            pending += 1
+    return render_template('index.html', tasks=tasks, completed=completed, pending=pending)
 
 
 @app.route("/addtask", methods=["GET", "POST"])

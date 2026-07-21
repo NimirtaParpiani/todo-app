@@ -7,7 +7,7 @@
   {
     "id": 2,
     "title": "Buy Grocery",
-    "done": false
+    "done": true
   },
   {
     "id": 3,
@@ -22,11 +22,6 @@
   {
     "id": 5,
     "title": "Walk 20 minutes",
-    "done": false
-  },
-  {
-    "id": 6,
-    "title": "Sleep ",
     "done": true
   }
 ]
