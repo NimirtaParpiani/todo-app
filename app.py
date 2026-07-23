@@ -30,23 +30,19 @@ def home():
     return render_template('index.html', tasks=tasks, completed=completed, pending=pending)
 
 
-@app.route("/addtask", methods=["GET", "POST"])
+@app.route("/addtask", methods=["POST"])
 def add():
-    if request.method == "POST":
-        new_task_title = request.form["task_title"]
+    new_task_title = request.form["task_title"]
 
-        all_ids = []
-        for task in tasks:
-            all_ids.append(task['id'])
-        next_id = max(all_ids) + 1
+    all_ids = []
+    for task in tasks:
+        all_ids.append(task['id'])
+    next_id = max(all_ids) + 1
 
-        tasks.append(
-            {'id': next_id, 'title': new_task_title, 'done': False})
-        save_tasks()
-        print(tasks)
-        return redirect(url_for('home'))
-    else:
-        return render_template('add.html')
+    tasks.append({'id': next_id, 'title': new_task_title, 'done': False})
+    save_tasks()
+    print(tasks)
+    return redirect(url_for('home'))
 
 
 @app.route("/done/<int:task_id>")

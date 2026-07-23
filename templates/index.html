@@ -1,15 +1,28 @@
 {% extends "base.html" %}
 {% block content %}
-{% for task in tasks %}
-<p><b>
-        {{ task.title }} - </b>
-    {% if task.done %}
-    Done
-    {% else %}
-    Pending <a href="/done/{{ task.id }}">Mark Done</a>
-    {% endif %}
-    <a href="/delete_task/{{ task.id }}">Delete</a>
-</p>
-{% endfor %}
-<p><b> Total: </b> {{ completed+pending }} <b> Completed: </b> {{ completed }} <b> Incomplete: </b> {{ pending }}</p>
-{% endblock content %}
+<div class="todo-card">
+    <div class="header">📋 My To-Do List</div>
+
+    <form method="POST" action="/addtask">
+        <input type="text" name="task_title" id="task-input" placeholder="Add a new task...">
+        <button type="submit" class="btn-add">+ Add Task</button>
+    </form>
+
+    {% for task in tasks %}
+    <div class="task-item {% if task.done %}completed{% endif %}">
+        <span>{{ task.title }}</span>
+        {% if task.done %}
+        Done
+        {% else %}
+        <a href="/done/{{ task.id }}">Mark Done</a>
+        {% endif %}
+        <a href="/delete_task/{{ task.id }}">Delete</a>
+    </div>
+    {% endfor %}
+
+
+    <div class="stats">
+        Total: {{ completed+pending }} &nbsp; Completed: {{ completed }} &nbsp; Incomplete: {{ pending }}
+    </div>
+</div>
+{% endblock %}
