@@ -34,6 +34,9 @@ def home():
 def add():
     new_task_title = request.form["task_title"]
 
+    if not new_task_title.strip():
+        return redirect(url_for('home'))
+
     all_ids = []
     for task in tasks:
         all_ids.append(task['id'])
