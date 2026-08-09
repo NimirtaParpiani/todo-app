@@ -40,7 +40,11 @@ def add():
     all_ids = []
     for task in tasks:
         all_ids.append(task['id'])
-    next_id = max(all_ids) + 1
+
+    if len(all_ids) == 0:
+        next_id = 1
+    else:
+        next_id = max(all_ids) + 1
 
     tasks.append({'id': next_id, 'title': new_task_title, 'done': False})
     save_tasks()

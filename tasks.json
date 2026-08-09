@@ -1,37 +1,7 @@
 [
   {
-    "id": 2,
-    "title": "Buy Grocery",
-    "done": true
-  },
-  {
-    "id": 4,
-    "title": "Build Project",
-    "done": true
-  },
-  {
-    "id": 5,
-    "title": "Walk 20 minutes",
-    "done": true
-  },
-  {
-    "id": 7,
-    "title": "Eat",
-    "done": true
-  },
-  {
-    "id": 8,
-    "title": "Do Homework",
-    "done": false
-  },
-  {
-    "id": 9,
-    "title": "Sleep",
-    "done": false
-  },
-  {
-    "id": 10,
+    "id": 1,
     "title": "Go to gym",
-    "done": false
+    "done": true
   }
 ]
